@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSense AI - Expense Intelligence</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        // Immediate Auth Guard
+        if (!localStorage.getItem('token') || !localStorage.getItem('org_id')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+
+<body class="animated-bg text-white font-outfit relative overflow-x-hidden min-h-screen">
+
+    <!-- Background Decorative Blur Orbs -->
+    <div class="bg-orb purple-orb"></div>
+    <div class="bg-orb blue-orb"></div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo-glow"></div>
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <h1 class="brand-title">SmartSense <span class="text-gradient">AI</span></h1>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-view="dashboard" id="nav-dashboard">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="#" class="nav-item" data-view="transactions" id="nav-transactions">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Transactions
+                </a>
+                <a href="#" class="nav-item" data-view="insights" id="nav-insights">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                    </svg>
+                    Insights
+                </a>
+                <a href="#" class="nav-item" data-view="settings" id="nav-settings">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    Settings
+                </a>
+            </nav>
+            <div class="user-profile">
+                <div class="profile-card" onclick="logout()">
+                    <div class="avatar">H</div>
+                    <div class="user-info">
+                        <p class="user-name">Harsh</p>
+                        <p class="user-role">Logout</p>
+                    </div>
+                    <svg style="width:1rem; height:1rem; margin-left:auto; color:var(--text-sec);" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-nav glass-panel">
+                <div class="org-selector">
+                    <span class="org-badge" id="display-org-name">SmartSense PG</span>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn">
+                        <svg class="header-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="dashboard-scroll-area">
+                <!-- Dashboard View -->
+                <div id="view-dashboard" class="view-content fade-in-up">
+                    <div class="greeting-sec">
+                        <h2>Financial Overview</h2>
+                        <p>Welcome back. Here's a summary of your property performance.</p>
+                    </div>
+
+                    <!-- AI Insight Banner -->
+                    <div class="insight-banner glass-panel" id="ai-insight-banner">
+                        <div class="insight-glow"></div>
+                        <div class="insight-content">
+                            <div class="insight-icon-container">
+                                <svg class="insight-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                            </div>
+                            <div class="insight-text">
+                                <h4>AI Insight Detected</h4>
+                                <p id="insight-message">Fetching AI insights based on your recent transactions...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Metrics -->
+                    <div class="metrics-grid">
+                        <div class="metric-card glass-panel">
+                            <div class="metric-glow green-glow"></div>
+                            <div class="card-header">
+                                <h3>Total Income</h3>
+                                <svg class="card-icon green-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 4v16m8-8H4" />
+                                </svg>
+                            </div>
+                            <div class="card-body">
+                                <p class="metric-value" id="metric-income">₹0</p>
+                                <div class="metric-trend">
+                                    <span class="trend-badge positive">
+                                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                                        </svg>
+                                        --
+                                    </span>
+                                    <span class="trend-label">vs last month</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card glass-panel">
+                            <div class="metric-glow red-glow"></div>
+                            <div class="card-header">
+                                <h3>Total Expenses</h3>
+                                <svg class="card-icon red-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M20 12H4" />
+                                </svg>
+                            </div>
+                            <div class="card-body">
+                                <p class="metric-value" id="metric-expense">₹0</p>
+                                <div class="metric-trend">
+                                    <span class="trend-badge positive">
+                                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                                        </svg>
+                                        --
+                                    </span>
+                                    <span class="trend-label">vs last month</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card glass-panel profit-card">
+                            <div class="profit-glow"></div>
+                            <div class="card-header relative-z">
+                                <h3>Net Profit</h3>
+                                <svg class="card-icon blue-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <div class="card-body relative-z">
+                                <p class="metric-value gradient-text" id="metric-profit">₹0</p>
+                                <div class="metric-trend">
+                                    <span class="trend-badge neutral">Calculating...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Content Grid -->
+                    <div class="bottom-grid">
+
+                        <!-- Recent Transactions -->
+                        <div class="transactions-panel glass-panel">
+                            <div class="panel-header">
+                                <h3>Recent Transactions</h3>
+                                <button class="link-btn" onclick="router.navigate('transactions')">View All</button>
+                            </div>
+                            <div class="tx-list" id="transaction-list">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions & Budgets -->
+                        <div class="side-panels">
+                            <div class="actions-panel glass-panel">
+                                <h3>Quick Actions</h3>
+                                <div class="actions-grid">
+                                    <button class="action-btn purple-action">
+                                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                                        </svg>
+                                        <span>Add Expense</span>
+                                    </button>
+                                    <button class="action-btn green-action">
+                                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                                        </svg>
+                                        <span>Add Income</span>
+                                    </button>
+                                    <button class="action-btn outline-action">
+                                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                        <span>Generate Bill</span>
+                                    </button>
+                                    <button class="action-btn outline-action">
+                                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                                        </svg>
+                                        <span>Manage Staff</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="budget-panel glass-panel">
+                                <h3>Budget Alerts</h3>
+                                <div class="budget-list">
+                                    <div class="budget-item">
+                                        <div class="budget-info">
+                                            <span>Groceries & Supplies</span>
+                                            <span class="alert-text">92%</span>
+                                        </div>
+                                        <div class="progress-bg">
+                                            <div class="progress-fill alert-fill" style="width: 92%"></div>
+                                        </div>
+                                        <p class="budget-sub">₹46,000 / ₹50,000 limit</p>
+                                    </div>
+
+                                    <div class="budget-item">
+                                        <div class="budget-info">
+                                            <span>Maintenance</span>
+                                            <span class="warning-text">75%</span>
+                                        </div>
+                                        <div class="progress-bg">
+                                            <div class="progress-fill warning-fill" style="width: 75%"></div>
+                                        </div>
+                                        <p class="budget-sub">₹15,000 / ₹20,000 limit</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transactions View -->
+                <div id="view-transactions" class="view-content fade-in-up" style="display: none;">
+                    <div class="greeting-sec">
+                        <h2>Transactions History</h2>
+                        <p>Detailed log of all financial activities for your organization.</p>
+                    </div>
+
+                    <div class="filter-bar glass-panel"
+                        style="margin-bottom: 2rem; padding: 1.25rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                        <input type="text" id="tx-search" class="form-control" placeholder="Search transactions..."
+                            style="flex: 1; min-width: 200px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); border-radius: var(--radius-md); color: #fff; padding: 0.6rem 1rem;">
+                        <select id="filter-type" class="form-control"
+                            style="width: 150px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); border-radius: var(--radius-md); color: #fff; padding: 0.6rem 1rem;">
+                            <option value="ALL" style="color:#000;">All Types</option>
+                            <option value="INCOME" style="color:#000;">Income</option>
+                            <option value="EXPENSE" style="color:#000;">Expense</option>
+                        </select>
+                        <select id="filter-category" class="form-control"
+                            style="width: 180px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); border-radius: var(--radius-md); color: #fff; padding: 0.6rem 1rem;">
+                            <option value="ALL" style="color:#000;">All Categories</option>
+                        </select>
+                    </div>
+
+                    <div class="transactions-panel glass-panel" style="padding: 1.5rem;">
+                        <div class="tx-list" id="full-transaction-list">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Insights View -->
+                <div id="view-insights" class="view-content fade-in-up" style="display: none;">
+                    <div class="greeting-sec">
+                        <h2>Smart Insights</h2>
+                        <p>AI-driven analysis of your spending habits and financial health.</p>
+                    </div>
+
+                    <div class="insights-grid"
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                        <div class="insight-card glass-panel" style="padding: 2rem;">
+                            <div class="insight-header"
+                                style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                                <div style="background: var(--purple-glow); padding: 0.75rem; border-radius: 50%;">
+                                    <svg style="width:1.5rem; height:1.5rem; color: var(--purple);" fill="none"
+                                        stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                    </svg>
+                                </div>
+                                <h3 style="font-size: 1.25rem;">Spending Trends</h3>
+                            </div>
+                            <div id="detailed-insights-list" style="color: var(--text-sec); line-height: 1.6;">
+                                <!-- Populated via JS -->
+                                Loading AI analysis...
+                            </div>
+                        </div>
+
+                        <div class="insight-card glass-panel" style="padding: 2rem;">
+                            <div class="insight-header"
+                                style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                                <div style="background: var(--cyan-glow); padding: 0.75rem; border-radius: 50%;">
+                                    <svg style="width:1.5rem; height:1.5rem; color: var(--cyan);" fill="none"
+                                        stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+                                    </svg>
+                                </div>
+                                <h3 style="font-size: 1.25rem;">Category Distribution</h3>
+                            </div>
+                            <div id="category-distribution" style="margin-top: 1rem;">
+                                <!-- Simple progress bars for categories -->
+                                <p style="text-align: center; color: var(--text-sec);">Analyzing categories...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings View -->
+                <div id="view-settings" class="view-content fade-in-up" style="display: none;">
+                    <div class="greeting-sec">
+                        <h2>Settings</h2>
+                        <p>Manage your account, organization, and application preferences.</p>
+                    </div>
+
+                    <div class="settings-container glass-panel" style="max-width: 800px; padding: 2rem;">
+                        <div class="settings-section" style="margin-bottom: 2.5rem;">
+                            <h3
+                                style="margin-bottom: 1.5rem; font-size: 1.2rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">
+                                Organization Settings</h3>
+                            <div class="form-group" style="margin-bottom: 1.25rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem;">Organization
+                                    Name</label>
+                                <input type="text" id="settings-org-name" class="form-control"
+                                    style="width: 100%; max-width: 400px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); border-radius: var(--radius-md); color: #fff; padding: 0.75rem 1rem;">
+                            </div>
+                            <button id="save-org-btn" class="btn-primary"
+                                style="padding: 0.6rem 1.5rem; border-radius: var(--radius-md); border: none; background: var(--purple); color: white; cursor: pointer;">Save
+                                Changes</button>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3
+                                style="margin-bottom: 1.5rem; font-size: 1.2rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">
+                                Manage Categories</h3>
+                            <p style="color: var(--text-sec); margin-bottom: 1rem; font-size: 0.9rem;">Categories help
+                                you organize your expenses.</p>
+                            <div id="settings-category-list"
+                                style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem;">
+                                <!-- Populated via JS -->
+                            </div>
+                            <div style="display: flex; gap: 0.75rem;">
+                                <input type="text" id="new-category-input" placeholder="New category name"
+                                    class="form-control"
+                                    style="max-width: 250px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); border-radius: var(--radius-md); color: #fff; padding: 0.6rem 1rem;">
+                                <button id="add-cat-btn" class="btn-primary"
+                                    style="padding: 0.6rem 1.5rem; border-radius: var(--radius-md); border: none; background: var(--green); color: white; cursor: pointer;">Add
+                                    Category</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Transaction Modal -->
+    <div id="tx-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content glass-panel fade-in-up">
+            <div class="modal-header">
+                <h3 id="modal-title">Add New Transaction</h3>
+                <button class="icon-btn" onclick="closeModal()">
+                    <svg class="header-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="tx-form">
+                    <input type="hidden" id="tx-type" value="EXPENSE">
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label>Title / Description</label>
+                        <input type="text" id="tx-title" class="form-control" placeholder="e.g. Weekly Groceries"
+                            required
+                            style="width: 100%; padding: 0.75rem 1rem; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); color: #fff; outline:none;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label>Amount (₹)</label>
+                        <input type="number" id="tx-amount" class="form-control" placeholder="0.00" required
+                            style="width: 100%; padding: 0.75rem 1rem; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); color: #fff; outline:none;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label>Category</label>
+                        <select id="tx-category" class="form-control"
+                            style="width: 100%; padding: 0.75rem 1rem; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); color: #fff; outline:none;">
+                            <option value="Food Purchases" style="color:#000;">Food Purchases</option>
+                            <option value="Utilities" style="color:#000;">Utilities</option>
+                            <option value="Salaries & Wages" style="color:#000;">Salaries & Wages</option>
+                            <option value="Room Booking" style="color:#000;">Room Booking</option>
+                            <option value="Maintenance" style="color:#000;">Maintenance</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary"
+                        style="width: 100%; padding: 0.875rem; border-radius: var(--radius-lg); border: none; background: linear-gradient(to right, var(--purple), var(--pink)); color: white; font-weight: 600; cursor: pointer;">Save
+                        Transaction</button>
+                    <div id="tx-error" style="color: #fca5a5; font-size: 0.875rem; margin-top: 1rem; display: none;">
+                        Failed to save.</div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 450px;
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+    </style>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

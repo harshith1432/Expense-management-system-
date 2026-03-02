@@ -1,0 +1,13 @@
+Flask
+Flask-CORS
+SQLAlchemy
+psycopg2-binary
+python-dotenv
+passlib[bcrypt]
+python-jose[cryptography]
+pydantic
+pydantic[email]
+pandas
+scikit-learn
+flask-sqlalchemy
+flask-migrate
