@@ -80,4 +80,4 @@ The application will automatically open in your default browser at `http://127.0
 Distribute under the MIT License. See `LICENSE` for more information.
 
 ---
-*Generated with ❤️ by SmartSense AI Team*
+
