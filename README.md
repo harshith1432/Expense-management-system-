@@ -1,5 +1,7 @@
 # SmartSense AI - Property & Expense Intelligence System
 
+[![CI](https://github.com/harshith1432/Expense-management-system-/actions/workflows/ci.yml/badge.svg)](https://github.com/harshith1432/Expense-management-system-/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.12-blue.svg)
+
 SmartSense AI is a premium, high-performance financial management platform designed for property owners (specifically PG and Hostel owners) to track income, automate expense monitoring, and gain AI-driven insights into their business performance.
 
 ## ✨ Features
